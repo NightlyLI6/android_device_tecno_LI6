@@ -424,14 +424,11 @@ PRODUCT_PACKAGES += \
 
 # Required for QPR3
 PRODUCT_PACKAGES += \
-    libexpat.vendor \
     libunwindstack.vendor \
-    libchrome.vendor:64 \
     libcurl.vendor \
     libexif.vendor \
     libdng_sdk.vendor \
     liblz4.vendor \
-    libpiex \
     libexpat.vendor \
     libpng.vendor \
     libion.vendor \
