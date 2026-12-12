@@ -169,6 +169,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     ANGLE
 
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/pq/ft8725_fhdp_dsi_vdo_txd_inx_120hz_li6_cust_color.xml:$(TARGET_COPY_OUT_VENDOR)/etc/ft8725_fhdp_dsi_vdo_txd_inx_120hz_li6_cust_color.xml \
+    $(LOCAL_PATH)/configs/pq/icnl9922cac01_fhdp_dsi_vdo_txd_boe_120hz_li6_cust_color.xml:$(TARGET_COPY_OUT_VENDOR)/etc/icnl9922cac01_fhdp_dsi_vdo_txd_boe_120hz_li6_cust_color.xml
+
 # Dolby
 $(call inherit-product, vendor/sony/dolby/setup.mk)
 
