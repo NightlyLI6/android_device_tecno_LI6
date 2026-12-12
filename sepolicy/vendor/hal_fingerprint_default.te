@@ -31,4 +31,8 @@ type vendor_goodix_data_file, file_type, data_file_type;
 allow hal_fingerprint_default vendor_goodix_data_file:dir create_dir_perms;
 allow hal_fingerprint_default vendor_goodix_data_file:file create_file_perms;
 
+# /data/gf_data (auth/frr databases written by the HAL)
+allow hal_fingerprint_default system_data_root_file:dir { getattr search };
+allow hal_fingerprint_default system_data_root_file:file { append getattr ioctl map read write };
+
 dontaudit init hal_fingerprint_default:process ptrace;
