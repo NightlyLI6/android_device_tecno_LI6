@@ -66,7 +66,6 @@
      @see https://www.w3.org/TR/SVG/paths.html#PathData
      -->
 <string name="config_mainBuiltInDisplayCutout">M -24,0 L -24,36 L 24,36 L 24,0 Z @dp</string>
-
 <!-- Whether the display cutout region of the main built-in display should be forced to
      black in software (to avoid aliasing or emulate a cutout that is not physically existent).
      -->
@@ -299,7 +298,7 @@ that can be set by the user. -->
 
 <!-- The default height of the status bar used in {@link SystemBarUtils#getStatusBarHeight} to
      calculate the status bar height. -->
-<dimen name="status_bar_height_default">42dp</dimen>
+<dimen name="status_bar_height_default">53dp</dimen>
 
 <!-- Height of the status bar.
      Do not read this dimen directly. Use {@link SystemBarUtils#getStatusBarHeight} instead.
@@ -309,7 +308,8 @@ that can be set by the user. -->
 <!-- Height of the status bar in portrait.
      Do not read this dimen directly. Use {@link SystemBarUtils#getStatusBarHeight} instead.
      -->
-<dimen name="status_bar_height_portrait">42dp</dimen>
+<dimen name="status_bar_height_portrait">53dp</dimen>
+<dimen name="quick_qs_offset_height">53dp</dimen>
 
 <!-- Height of the status bar in landscape.
      Do not read this dimen directly. Use {@link SystemBarUtils#getStatusBarHeight} instead.
