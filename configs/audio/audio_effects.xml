@@ -81,8 +81,10 @@
 
     <postprocess>
         <stream type="music">
+            <apply effect="dap"/>
         </stream>
         <stream type="ring">
+            <apply effect="dap"/>
         </stream>
         <stream type="alarm">
         </stream>
