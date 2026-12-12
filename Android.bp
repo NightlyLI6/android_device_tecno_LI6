@@ -8,3 +8,24 @@ soong_namespace {
         "vendor/mediatek/ims",
     ],
 }
+
+cc_prebuilt_library_shared {
+    name: "libtinyxml2_mtk",
+    owner: "tecno",
+    strip: {
+        none: true,
+    },
+    srcs: [
+        "prebuilts/libtinyxml2_mtk.so",
+    ],
+    shared_libs: [
+        "liblog",
+        "libc++",
+        "libc",
+        "libm",
+        "libdl",
+    ],
+    compile_multilib: "64",
+    vendor: true,
+    soc_specific: true,
+}
