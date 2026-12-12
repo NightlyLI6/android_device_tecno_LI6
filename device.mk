@@ -64,6 +64,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     audio.primary.default:64 \
+    audio.primary.mediatek:64 \
     audio.bluetooth.default:64 \
     audio.r_submix.default:64 \
     audio.usb.default:64
