@@ -106,6 +106,14 @@ PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml
 
+# Recovery touch FW
+PRODUCT_COPY_FILES += \
+    vendor/tecno/LI6/proprietary/vendor/firmware/chipone_ts_fw_00.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/chipone_ts_fw_00.bin
+
+# Recovery fstab for vendor_boot first-stage init
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/fstab.mt6789.first_stage:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6789
+
 PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.bluetooth.audio@2.1.vendor:64 \
     vendor.mediatek.hardware.bluetooth.audio@2.2.vendor:64
