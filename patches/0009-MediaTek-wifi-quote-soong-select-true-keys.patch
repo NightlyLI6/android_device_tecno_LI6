@@ -1,0 +1,17 @@
+diff --git a/wlan/libwifi-hal-wrapper/Android.bp b/wlan/libwifi-hal-wrapper/Android.bp
+index bca345f..75fc72a 100644
+--- a/wlan/libwifi-hal-wrapper/Android.bp
++++ b/wlan/libwifi-hal-wrapper/Android.bp
+@@ -20,10 +20,10 @@ cc_library_shared {
+         "wifi_legacy",
+     ],
+     cflags: select(soong_config_variable("mediatek_wifi_hal", "use_pre_u_qpr2_struct"), {
+-        true: ["-DUSE_PRE_U_QPR2_STRUCT"],
++        "true": ["-DUSE_PRE_U_QPR2_STRUCT"],
+         default: [],
+     }) + select(soong_config_variable("mediatek_wifi_hal", "use_pre_baklava_qpr0_struct"), {
+-        true: ["-DUSE_PRE_BAKLAVA_QPR0_STRUCT"],
++        "true": ["-DUSE_PRE_BAKLAVA_QPR0_STRUCT"],
+         default: [],
+     }),
+ }

@@ -1,0 +1,65 @@
+diff --git a/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt b/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
+--- a/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
++++ b/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
+@@ -299,7 +299,7 @@
+                 header.setPadding(
+                     left,
+                     header.paddingTop,
+-                    header.paddingRight,
++                    left,
+                     header.paddingBottom,
+                 )
+                 systemIconsHoverContainer.setPaddingRelative(
+@@ -319,7 +319,10 @@
+             }
+ 
+             override fun onDensityOrFontScaleChanged() {
+-                clock.setTextAppearance(R.style.TextAppearance_QS_Status)
++                // The clock uses its own text appearance (display font). Resetting it to the
++                // generic QS status style changes its font metrics, which shifts the clock
++                // horizontally and breaks its alignment with the date after a density change.
++                clock.setTextAppearance(R.style.TextAppearance_QS_Status_Clock)
+                 date.setTextAppearance(R.style.TextAppearance_QS_Status)
+                 mShadeCarrierGroup.updateTextAppearanceAndTint(
+                     R.style.TextAppearance_QS_Status,
+@@ -329,8 +332,10 @@
+                 loadConstraints()
+                 header.minHeight =
+                     resources.getDimensionPixelSize(R.dimen.large_screen_shade_header_min_height)
+-                lastInsets?.let { updateConstraintsForInsets(header, it) }
++                // Update the paddings for the new density before they are used to calculate
++                // the header guidelines below.
+                 updateResources()
++                lastInsets?.let { updateConstraintsForInsets(header, it) }
+                 updateCarrierGroupPadding()
+                 statusBarIconController.reloadIconGroupLayoutParams(iconManager)
+             }
+@@ -500,7 +505,7 @@
+     }
+ 
+     private fun updateColors() {
+-        clock.setTextAppearance(R.style.TextAppearance_QS_Status)
++        clock.setTextAppearance(R.style.TextAppearance_QS_Status_Clock)
+         date.setTextAppearance(R.style.TextAppearance_QS_Status)
+         mShadeCarrierGroup.updateTextAppearanceAndTint(
+             R.style.TextAppearance_QS_Status,
+@@ -543,11 +548,19 @@
+                 dpToPx(SHADE_HEADER_EXTRA_PADDING_START_DP)
+         val guideEnd =
+             Math.max(insetEnd - header.paddingEnd, 0) + dpToPx(SHADE_HEADER_EXTRA_PADDING_END_DP)
++        // The guideline is inflated from XML, so its position is only computed once for the
++        // density that was active when the layout was inflated. Update it explicitly whenever
++        // the insets (and therefore possibly the density) change, otherwise the clock, date and
++        // status icons drift vertically in the half-open shade after changing the smallest
++        // width/density.
++        val qqsHeaderRowHeight =
++            resources.getDimensionPixelSize(R.dimen.large_screen_shade_header_min_height)
+         changes +=
+             ConstraintsChanges(
+                 qqsConstraintsChanges = {
+                     setGuidelineBegin(R.id.begin_guide, guideStart)
+                     setGuidelineEnd(R.id.end_guide, guideEnd)
++                    setGuidelineBegin(R.id.qqs_header_bottom_guideline, qqsHeaderRowHeight)
+                 }
+             )
+ 

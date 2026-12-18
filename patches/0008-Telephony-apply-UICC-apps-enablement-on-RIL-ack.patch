@@ -1,0 +1,50 @@
+diff --git a/src/java/com/android/internal/telephony/GsmCdmaPhone.java b/src/java/com/android/internal/telephony/GsmCdmaPhone.java
+index ef655d7..14e78e0 100644
+--- a/src/java/com/android/internal/telephony/GsmCdmaPhone.java
++++ b/src/java/com/android/internal/telephony/GsmCdmaPhone.java
+@@ -3138,7 +3138,18 @@ public class GsmCdmaPhone extends Phone {
+ 
+             case EVENT_REAPPLY_UICC_APPS_ENABLEMENT_DONE: {
+                 ar = (AsyncResult) msg.obj;
+-                if (ar == null || ar.exception == null) return;
++                if (ar == null) return;
++                if (ar.exception == null) {
++                    // mtkfusionrild acks ENABLE_UICC_APPLICATIONS but never sends the
++                    // apps-enablement-changed unsol / SIM status update, so apply it here.
++                    Pair<Boolean, Integer> done = (Pair) ar.userObj;
++                    if (done != null) {
++                        mUiccApplicationsEnabled = done.first;
++                        mSubscriptionManagerService.onUiccAppsEnablementApplied(
++                                mPhoneId, done.first);
++                    }
++                    return;
++                }
+                 Pair<Boolean, Integer> userObject = (Pair) ar.userObj;
+                 if (userObject == null) return;
+                 boolean expectedValue = userObject.first;
+diff --git a/src/java/com/android/internal/telephony/subscription/SubscriptionManagerService.java b/src/java/com/android/internal/telephony/subscription/SubscriptionManagerService.java
+index 457f121..14f9947 100644
+--- a/src/java/com/android/internal/telephony/subscription/SubscriptionManagerService.java
++++ b/src/java/com/android/internal/telephony/subscription/SubscriptionManagerService.java
+@@ -4190,6 +4190,21 @@ public class SubscriptionManagerService extends ISub.Stub {
+         }
+     }
+ 
++    /**
++     * Called by the phone after the RIL acknowledged ENABLE_UICC_APPLICATIONS. mtkfusionrild
++     * never reports the resulting SIM state change, so apply it to the subscription here.
++     */
++    public void onUiccAppsEnablementApplied(int phoneId, boolean enabled) {
++        mHandler.post(() -> {
++            logl("onUiccAppsEnablementApplied: phoneId=" + phoneId + ", enabled=" + enabled);
++            if (enabled) {
++                updateSubscription(phoneId);
++            } else {
++                markSubscriptionsInactive(phoneId);
++            }
++        });
++    }
++
+     /**
+      * Set the device to device status sharing user preference for a subscription ID. The setting
+      * app uses this method to indicate with whom they wish to share device to device status

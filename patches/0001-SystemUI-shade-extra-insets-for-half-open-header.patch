@@ -1,0 +1,63 @@
+diff --git a/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt b/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
+index 15bb93f..f24546a 100644
+--- a/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
++++ b/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
+@@ -29,6 +29,7 @@ import android.os.Bundle
+ import android.os.Trace
+ import android.os.Trace.TRACE_TAG_APP
+ import android.provider.AlarmClock
++import android.util.TypedValue
+ import android.view.DisplayCutout
+ import android.view.View
+ import android.view.ViewGroup
+@@ -132,6 +133,9 @@ constructor(
+     companion object {
+         const val TRACK_NAME = "ShadeHeaderController"
+ 
++        private const val SHADE_HEADER_EXTRA_PADDING_START_DP = 10.0f
++        private const val SHADE_HEADER_EXTRA_PADDING_END_DP = 9f
++
+         /** IDs for transitions and constraints for the [MotionLayout]. */
+         @VisibleForTesting internal val HEADER_TRANSITION_ID = R.id.header_transition
+ 
+@@ -525,13 +529,27 @@ constructor(
+         updateQQSPaddings()
+         // Set these guides as the left/right limits for content that lives in the top row, using
+         // cutoutLeft and cutoutRight
++        val insetStart = if (view.isLayoutRtl) cutoutRight else cutoutLeft
++        val insetEnd = if (view.isLayoutRtl) cutoutLeft else cutoutRight
+         var changes =
+             combinedShadeHeadersConstraintManager.edgesGuidelinesConstraints(
+-                if (view.isLayoutRtl) cutoutRight else cutoutLeft,
++                insetStart,
+                 header.paddingStart,
+-                if (view.isLayoutRtl) cutoutLeft else cutoutRight,
++                insetEnd,
+                 header.paddingEnd,
+             )
++        val guideStart =
++            Math.max(insetStart - header.paddingStart, 0) +
++                dpToPx(SHADE_HEADER_EXTRA_PADDING_START_DP)
++        val guideEnd =
++            Math.max(insetEnd - header.paddingEnd, 0) + dpToPx(SHADE_HEADER_EXTRA_PADDING_END_DP)
++        changes +=
++            ConstraintsChanges(
++                qqsConstraintsChanges = {
++                    setGuidelineBegin(R.id.begin_guide, guideStart)
++                    setGuidelineEnd(R.id.end_guide, guideEnd)
++                }
++            )
+ 
+         if (cutout != null) {
+             val topCutout = cutout.boundingRectTop
+@@ -661,6 +679,10 @@ constructor(
+         qsBatteryModeController.updateResources()
+     }
+ 
++    private fun dpToPx(dp: Float): Int =
++        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, resources.displayMetrics)
++            .toInt()
++
+     private fun updateQQSPaddings() {
+         val clockPaddingStart =
+             resources.getDimensionPixelSize(R.dimen.status_bar_left_clock_starting_padding)

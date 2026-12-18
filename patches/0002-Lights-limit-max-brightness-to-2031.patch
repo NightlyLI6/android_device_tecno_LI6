@@ -1,0 +1,24 @@
+diff --git a/aidl/light/lights.rs b/aidl/light/lights.rs
+index aa70bd6..676f765 100644
+--- a/aidl/light/lights.rs
++++ b/aidl/light/lights.rs
+@@ -22,6 +22,9 @@ const LCD_LED_PATH: &str = "/sys/class/leds/lcd-backlight/";
+ const BRIGHTNESS_FILE: &str = "brightness";
+ const MAX_BRIGHTNESS_FILE: &str = "max_brightness";
+ 
++/// Upper bound for the brightness written to sysfs.
++const MAX_BRIGHTNESS_LIMIT: u32 = 2031;
++
+ struct Light {
+     hw_light: HwLight,
+     state: HwLightState,
+@@ -73,7 +76,8 @@ impl ILights for LightsService {
+                         error!("Failed to read max_brightness: {}. Using default 255.", e);
+                         255
+                     }
+-                };
++                }
++                .min(MAX_BRIGHTNESS_LIMIT);
+ 
+                 let brightness = get_brightness_from_state(state);
+                 let scaled_brightness = scale_brightness(brightness, max_brightness);

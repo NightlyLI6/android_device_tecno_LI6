@@ -1,0 +1,88 @@
+diff --git a/dolby-vendor.mk b/dolby-vendor.mk
+index 7b93d5848ab5eba2f64e0819b6693145f2f7b5e3..ece9b4a933eb48fe6e7a906641be92dbba8c1e25 100644
+--- a/dolby-vendor.mk
++++ b/dolby-vendor.mk
+@@ -10,17 +10,6 @@ PRODUCT_COPY_FILES += \
+     vendor/sony/dolby/proprietary/vendor/etc/dolby/dax-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-default.xml \
+     vendor/sony/dolby/proprietary/vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.hardware.dms@2.0-service.rc \
+     vendor/sony/dolby/proprietary/vendor/etc/media_codecs_dolby_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_dolby_audio.xml \
+-    vendor/sony/dolby/proprietary/vendor/lib/libdapparamstorage.so:$(TARGET_COPY_OUT_VENDOR)/lib/libdapparamstorage.so \
+-    vendor/sony/dolby/proprietary/vendor/lib/libdeccfg.so:$(TARGET_COPY_OUT_VENDOR)/lib/libdeccfg.so \
+-    vendor/sony/dolby/proprietary/vendor/lib/libdlbpreg.so:$(TARGET_COPY_OUT_VENDOR)/lib/libdlbpreg.so \
+-    vendor/sony/dolby/proprietary/vendor/lib/libstagefright_soft_ac4dec.so:$(TARGET_COPY_OUT_VENDOR)/lib/libstagefright_soft_ac4dec.so \
+-    vendor/sony/dolby/proprietary/vendor/lib/libstagefright_soft_ddpdec.so:$(TARGET_COPY_OUT_VENDOR)/lib/libstagefright_soft_ddpdec.so \
+-    vendor/sony/dolby/proprietary/vendor/lib/libstagefrightdolby.so:$(TARGET_COPY_OUT_VENDOR)/lib/libstagefrightdolby.so \
+-    vendor/sony/dolby/proprietary/vendor/lib/soundfx/libdlbvol.so:$(TARGET_COPY_OUT_VENDOR)/lib/soundfx/libdlbvol.so \
+-    vendor/sony/dolby/proprietary/vendor/lib/soundfx/libswdap.so:$(TARGET_COPY_OUT_VENDOR)/lib/soundfx/libswdap.so \
+-    vendor/sony/dolby/proprietary/vendor/lib/soundfx/libswgamedap.so:$(TARGET_COPY_OUT_VENDOR)/lib/soundfx/libswgamedap.so \
+-    vendor/sony/dolby/proprietary/vendor/lib/soundfx/libswvqe.so:$(TARGET_COPY_OUT_VENDOR)/lib/soundfx/libswvqe.so \
+-    vendor/sony/dolby/proprietary/vendor/lib/vendor.dolby.hardware.dms@2.0.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.dolby.hardware.dms@2.0.so \
+     vendor/sony/dolby/proprietary/vendor/lib64/libdapparamstorage.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdapparamstorage.so \
+     vendor/sony/dolby/proprietary/vendor/lib64/libdeccfg.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdeccfg.so \
+     vendor/sony/dolby/proprietary/vendor/lib64/libdlbdsservice.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdlbdsservice.so \
+diff --git a/proprietary-files.txt b/proprietary-files.txt
+index db91ff905a26c3a85c99a2f34870242ecba241c6..f380c90e9fb5758c6bc91e58f28869e7365d7cac 100644
+--- a/proprietary-files.txt
++++ b/proprietary-files.txt
+@@ -3,17 +3,6 @@ vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service
+ vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc
+ vendor/etc/media_codecs_dolby_audio.xml
+ vendor/etc/dolby/dax-default.xml
+-vendor/lib/libstagefright_soft_ac4dec.so
+-vendor/lib/libstagefright_soft_ddpdec.so
+-vendor/lib/libdlbpreg.so
+-vendor/lib/soundfx/libswdap.so
+-vendor/lib/soundfx/libswgamedap.so
+-vendor/lib/soundfx/libswvqe.so
+-vendor/lib/soundfx/libdlbvol.so
+-vendor/lib/libdapparamstorage.so
+-vendor/lib/vendor.dolby.hardware.dms@2.0.so
+-vendor/lib/libstagefrightdolby.so
+-vendor/lib/libdeccfg.so
+ vendor/lib64/libstagefright_soft_ac4dec.so
+ vendor/lib64/libstagefright_soft_ddpdec.so
+ vendor/lib64/libdlbpreg.so
+diff --git a/proprietary/vendor/lib/libdapparamstorage.so b/proprietary/vendor/lib/libdapparamstorage.so
+deleted file mode 100644
+index 8a5b2d777f5ce2cb179e338e47aa33cd83d9c353..0000000000000000000000000000000000000000
+Binary files a/proprietary/vendor/lib/libdapparamstorage.so and /dev/null differ
+diff --git a/proprietary/vendor/lib/libdeccfg.so b/proprietary/vendor/lib/libdeccfg.so
+deleted file mode 100644
+index da3a79b3b4651fe2acc0643c9492c1e20e7d3f16..0000000000000000000000000000000000000000
+Binary files a/proprietary/vendor/lib/libdeccfg.so and /dev/null differ
+diff --git a/proprietary/vendor/lib/libdlbpreg.so b/proprietary/vendor/lib/libdlbpreg.so
+deleted file mode 100644
+index 1e3d2d3952016234cc9c85b314a066bd3ad22b3e..0000000000000000000000000000000000000000
+Binary files a/proprietary/vendor/lib/libdlbpreg.so and /dev/null differ
+diff --git a/proprietary/vendor/lib/libstagefright_soft_ac4dec.so b/proprietary/vendor/lib/libstagefright_soft_ac4dec.so
+deleted file mode 100644
+index ac1ac363c26d590a7be51510c0d0cd634b2b1acd..0000000000000000000000000000000000000000
+Binary files a/proprietary/vendor/lib/libstagefright_soft_ac4dec.so and /dev/null differ
+diff --git a/proprietary/vendor/lib/libstagefright_soft_ddpdec.so b/proprietary/vendor/lib/libstagefright_soft_ddpdec.so
+deleted file mode 100644
+index e8413a2525837b590c5ae5ed9da0c48f36cdc693..0000000000000000000000000000000000000000
+Binary files a/proprietary/vendor/lib/libstagefright_soft_ddpdec.so and /dev/null differ
+diff --git a/proprietary/vendor/lib/libstagefrightdolby.so b/proprietary/vendor/lib/libstagefrightdolby.so
+deleted file mode 100644
+index 43e7925622109c05f50096803bf1797c9815566b..0000000000000000000000000000000000000000
+Binary files a/proprietary/vendor/lib/libstagefrightdolby.so and /dev/null differ
+diff --git a/proprietary/vendor/lib/soundfx/libdlbvol.so b/proprietary/vendor/lib/soundfx/libdlbvol.so
+deleted file mode 100644
+index 808040a32b4c8540fcb7428cdc1e8f3cc31884da..0000000000000000000000000000000000000000
+Binary files a/proprietary/vendor/lib/soundfx/libdlbvol.so and /dev/null differ
+diff --git a/proprietary/vendor/lib/soundfx/libswdap.so b/proprietary/vendor/lib/soundfx/libswdap.so
+deleted file mode 100644
+index 7d1d2c70e9676fc2aab4a98d06e41ba6775ea72c..0000000000000000000000000000000000000000
+Binary files a/proprietary/vendor/lib/soundfx/libswdap.so and /dev/null differ
+diff --git a/proprietary/vendor/lib/soundfx/libswgamedap.so b/proprietary/vendor/lib/soundfx/libswgamedap.so
+deleted file mode 100644
+index de68ff76cbd43c24ee242203f9e734f55c5b2162..0000000000000000000000000000000000000000
+Binary files a/proprietary/vendor/lib/soundfx/libswgamedap.so and /dev/null differ
+diff --git a/proprietary/vendor/lib/soundfx/libswvqe.so b/proprietary/vendor/lib/soundfx/libswvqe.so
+deleted file mode 100644
+index 3eb0d96dbcbf7c75a5cdfe44701ca2c11188fc3b..0000000000000000000000000000000000000000
+Binary files a/proprietary/vendor/lib/soundfx/libswvqe.so and /dev/null differ
+diff --git a/proprietary/vendor/lib/vendor.dolby.hardware.dms@2.0.so b/proprietary/vendor/lib/vendor.dolby.hardware.dms@2.0.so
+deleted file mode 100644
+index 4bc7d7c87c02d944d64a15f0f1d3a968fc961e03..0000000000000000000000000000000000000000
+Binary files a/proprietary/vendor/lib/vendor.dolby.hardware.dms@2.0.so and /dev/null differ

@@ -1,0 +1,13 @@
+diff --git a/DolbyManager/src/co/aospa/dolby/geq/ui/TooltipIconButton.kt b/DolbyManager/src/co/aospa/dolby/geq/ui/TooltipIconButton.kt
+index 476a5dd..56f63d0 100644
+--- a/DolbyManager/src/co/aospa/dolby/geq/ui/TooltipIconButton.kt
++++ b/DolbyManager/src/co/aospa/dolby/geq/ui/TooltipIconButton.kt
+@@ -27,7 +27,7 @@ fun TooltipIconButton(
+     onClick: () -> Unit
+ ) {
+     TooltipBox(
+-        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
++        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(),
+         tooltip = {
+             Text(text)
+         },

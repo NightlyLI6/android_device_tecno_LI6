@@ -1,0 +1,14 @@
+diff --git a/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt b/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
+--- a/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
++++ b/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
+@@ -356,6 +356,10 @@
+ 
+     override fun onInit() {
+         variableDateViewControllerFactory.create(date as VariableDateView).init()
++        // The shade header controls the clock padding itself in updateQQSPaddings(). Otherwise
++        // Clock.onConfigurationChanged() overwrites it with status_bar_clock_*_padding after a
++        // density change, shifting the scaled clock in the expanded shade.
++        clock.setShouldApplyPadding(false)
+ 
+         val fgColor = getFgColor()
+         val bgColor = getBgColor()

@@ -1,0 +1,92 @@
+diff --git a/packages/SystemUI/res/xml/combined_qs_header_scene.xml b/packages/SystemUI/res/xml/combined_qs_header_scene.xml
+index c16725682a82..396cbf32af38 100644
+--- a/packages/SystemUI/res/xml/combined_qs_header_scene.xml
++++ b/packages/SystemUI/res/xml/combined_qs_header_scene.xml
+@@ -25,33 +25,6 @@
+         app:constraintSetStart="@id/qqs_header_constraint"
+         motion:layoutDuringTransition="honorRequest">
+         <KeyFrameSet>
+-            <!-- These positions are to prevent visual movement of @id/date -->
+-            <KeyPosition
+-                app:keyPositionType="deltaRelative"
+-                app:percentX="0"
+-                app:percentY="@dimen/percent_displacement_at_fade_out"
+-                app:framePosition="@integer/fade_out_complete_frame"
+-                app:sizePercent="0"
+-                app:curveFit="linear"
+-                app:motionTarget="@id/date" />
+-            <KeyPosition
+-                app:keyPositionType="deltaRelative"
+-                app:percentX="1"
+-                app:percentY="0.5"
+-                app:sizePercent="1"
+-                app:framePosition="50"
+-                app:curveFit="linear"
+-                app:motionTarget="@id/date" />
+-            <KeyAttribute
+-                app:motionTarget="@id/date"
+-                app:framePosition="14"
+-                android:alpha="0"
+-                />
+-            <KeyAttribute
+-                app:motionTarget="@id/date"
+-                app:framePosition="@integer/fade_in_start_frame"
+-                android:alpha="0"
+-                />
+             <KeyPosition
+                 app:motionTarget="@id/shade_header_system_icons"
+                 app:keyPositionType="deltaRelative"
+--- a/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
++++ b/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
+@@ -566,6 +566,51 @@
+             changes += combinedShadeHeadersConstraintManager.emptyCutoutConstraints()
+         }
+ 
++        // Keep the date visible next to the clock in the collapsed (QQS) header
++        changes +=
++            ConstraintsChanges(
++                qqsConstraintsChanges = {
++                    setVisibility(R.id.date, View.VISIBLE)
++                    setAlpha(R.id.date, 1f)
++                    constrainWidth(R.id.date, ViewGroup.LayoutParams.WRAP_CONTENT)
++                    constrainedWidth(R.id.date, true)
++                    connect(
++                        R.id.clock,
++                        androidx.constraintlayout.widget.ConstraintSet.END,
++                        R.id.date,
++                        androidx.constraintlayout.widget.ConstraintSet.START,
++                    )
++                    connect(
++                        R.id.date,
++                        androidx.constraintlayout.widget.ConstraintSet.START,
++                        R.id.clock,
++                        androidx.constraintlayout.widget.ConstraintSet.END,
++                        dpToPx(8f),
++                    )
++                    connect(
++                        R.id.date,
++                        androidx.constraintlayout.widget.ConstraintSet.END,
++                        R.id.barrier,
++                        androidx.constraintlayout.widget.ConstraintSet.START,
++                    )
++                },
++                qsConstraintsChanges = {
++                    // Align the date with the scaled clock text in the expanded header
++                    val clockScale = TypedValue().also {
++                        resources.getValue(R.dimen.qqs_expand_clock_scale, it, true)
++                    }.float
++                    // Measured on LI6: clock digits start ~23px right of the date text
++                    val dateAlignMargin = dpToPx(11.3f)
++                    connect(
++                        R.id.date,
++                        androidx.constraintlayout.widget.ConstraintSet.START,
++                        androidx.constraintlayout.widget.ConstraintSet.PARENT_ID,
++                        androidx.constraintlayout.widget.ConstraintSet.START,
++                        dateAlignMargin,
++                    )
++                }
++            )
++
+         view.setPadding(view.paddingLeft, sbInsets.top, view.paddingRight, view.paddingBottom)
+         view.updateAllConstraints(changes)
+         updateBatteryMode()

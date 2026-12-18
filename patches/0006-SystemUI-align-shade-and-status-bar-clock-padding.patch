@@ -1,0 +1,60 @@
+diff --git a/packages/SystemUI/res/layout/combined_qs_header.xml b/packages/SystemUI/res/layout/combined_qs_header.xml
+--- a/packages/SystemUI/res/layout/combined_qs_header.xml
++++ b/packages/SystemUI/res/layout/combined_qs_header.xml
+@@ -81,8 +81,8 @@
+         android:layout_width="wrap_content"
+         android:layout_height="0dp"
+         android:gravity="start|center_vertical"
+-        android:paddingStart="@dimen/status_bar_left_clock_starting_padding"
+-        android:paddingEnd="@dimen/status_bar_left_clock_end_padding"
++        android:paddingStart="@dimen/status_bar_clock_starting_padding"
++        android:paddingEnd="@dimen/status_bar_clock_end_padding"
+         android:singleLine="true"
+         android:textDirection="locale"
+         android:textAppearance="@style/TextAppearance.QS.Status.Clock"
+diff --git a/packages/SystemUI/res/layout/status_bar.xml b/packages/SystemUI/res/layout/status_bar.xml
+--- a/packages/SystemUI/res/layout/status_bar.xml
++++ b/packages/SystemUI/res/layout/status_bar.xml
+@@ -97,8 +97,8 @@
+                         android:layout_gravity="center_vertical"
+                         android:textAppearance="@style/TextAppearance.StatusBar.Default"
+                         android:singleLine="true"
+-                        android:paddingStart="@dimen/status_bar_left_clock_starting_padding"
+-                        android:paddingEnd="@dimen/status_bar_left_clock_end_padding"
++                        android:paddingStart="@dimen/status_bar_clock_starting_padding"
++                        android:paddingEnd="@dimen/status_bar_clock_end_padding"
+                         android:gravity="center_vertical|start"
+                     />
+ 
+diff --git a/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt b/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
+--- a/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
++++ b/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
+@@ -356,9 +356,9 @@
+ 
+     override fun onInit() {
+         variableDateViewControllerFactory.create(date as VariableDateView).init()
+-        // The shade header controls the clock padding itself in updateQQSPaddings(). Otherwise
+-        // Clock.onConfigurationChanged() overwrites it with status_bar_clock_*_padding after a
+-        // density change, shifting the scaled clock in the expanded shade.
++        // The shade header owns the clock padding (see updateQQSPaddings()). Disable the
++        // automatic reload in Clock.onConfigurationChanged() so it cannot race with or
++        // overwrite the shade-specific padding after a density change.
+         clock.setShouldApplyPadding(false)
+ 
+         val fgColor = getFgColor()
+@@ -746,10 +746,13 @@
+             .toInt()
+ 
+     private fun updateQQSPaddings() {
++        // Keep the shade clock padding identical to the status bar clock padding used by
++        // Clock.reloadDimens(). Using status_bar_left_clock_* (0dp/2sp) here made the shade
++        // clock sit 4dp further left than the closed status bar after a density change.
+         val clockPaddingStart =
+-            resources.getDimensionPixelSize(R.dimen.status_bar_left_clock_starting_padding)
++            resources.getDimensionPixelSize(R.dimen.status_bar_clock_starting_padding)
+         val clockPaddingEnd =
+-            resources.getDimensionPixelSize(R.dimen.status_bar_left_clock_end_padding)
++            resources.getDimensionPixelSize(R.dimen.status_bar_clock_end_padding)
+         clock.setPaddingRelative(
+             clockPaddingStart,
+             clock.paddingTop,

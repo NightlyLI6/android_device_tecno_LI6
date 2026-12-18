@@ -1,0 +1,31 @@
+diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java
+index 6c727b4faf5a..57403c3b9ef7 100644
+--- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java
+@@ -46,6 +46,7 @@ import androidx.annotation.VisibleForTesting;
+ import com.android.settingslib.Utils;
+ import com.android.systemui.plugins.DarkIconDispatcher.DarkReceiver;
+ import com.android.systemui.res.R;
++import com.android.systemui.statusbar.core.NewStatusBarIcons;
+ import com.android.systemui.statusbar.layout.StatusBarContentInsetsProvider;
+ import com.android.systemui.statusbar.phone.SysuiDarkIconDispatcher.DarkChange;
+ import com.android.systemui.statusbar.phone.ui.TintedIconManager;
+@@ -171,10 +172,17 @@ public class KeyguardStatusBarView extends RelativeLayout {
+         );
+ 
+         // mStatusIconContainer
++        // Match SystemStatusIconsLayoutHelper: with new status bar icons the spacing to the
++        // battery is signal_cluster_battery_padding_new (3sp), not the legacy 6dp. Otherwise
++        // every configuration change re-adds the larger gap on the keyguard only.
++        int statusIconsPaddingEnd = getResources().getDimensionPixelSize(
++                NewStatusBarIcons.isEnabled()
++                        ? R.dimen.signal_cluster_battery_padding_new
++                        : R.dimen.signal_cluster_battery_padding);
+         mStatusIconContainer.setPaddingRelative(
+                 mStatusIconContainer.getPaddingStart(),
+                 mStatusIconContainer.getPaddingTop(),
+-                getResources().getDimensionPixelSize(R.dimen.signal_cluster_battery_padding),
++                statusIconsPaddingEnd,
+                 mStatusIconContainer.getPaddingBottom()
+         );
+ 
